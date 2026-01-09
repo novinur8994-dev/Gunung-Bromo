@@ -1,0 +1,141 @@
+*{
+    font-family:Georgia, 'Times New Roman', Times, serif;
+    box-sizing: border-box; /* ensure padding/border included in width/height */
+}
+
+:root {
+    --sidebar-width: 320px; /* default left column width */
+    --gap: 24px;
+}
+
+/* page body */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: lightseagreen;
+    color: #111;
+    padding: 20px;
+}
+
+/* content wrapper: grid with left column (overflow-box) and right column (photo gallery) */
+.content-wrapper {
+    max-width: 1200px;
+    margin: 120px auto 40px; /* leave space for fixed header */
+    display: grid;
+    grid-template-columns: var(--sidebar-width) 1fr;
+    gap: var(--gap);
+    align-items: start;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+/* only box-1 should be centered; keep body normal so other elements stay in flow */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif; /* prefer readable sans for body content */
+    background-color: lightseagreen; /* page background from earlier inline style */
+    text-align: center; /* center inline content like titles by default */
+    padding: 20px; /* page padding on small screens; overridden on wide screens below */
+}
+
+/* on wider screens make room for the left sidebar so main content isn't covered */
+@media (min-width: 769px) {
+    body {
+        padding-left: calc(var(--sidebar-width) + var());
+    }
+}
+
+/* box-1 */
+.box-1{
+    /* make the box size follow the text (auto width) and look like a title */
+    display: inline-block; /* shrink-wrap to content */
+    width: auto; /* let content determine width */
+    padding: 12px 24px; /* comfortable horizontal padding so the box follows text width */
+    font-size: 2rem; /* make the text appear like a title */
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: nowrap; /* keep the title on one line on wide screens */
+
+    border: 5px solid rgba(0,0,0,0.2);
+    margin: 0; /* no auto centering here */
+    background-color: rgb(164, 206, 183);
+
+    /* keep the title centered at the top */
+    position: fixed; /* stays at top while scrolling */
+    left: 50%; /* center */
+    top: 20px; /* small offset from the very top */
+    transform: translateX(-50%); /* only translate horizontally */
+    z-index: 1000; /* keep it above other content */
+}
+
+/* responsive: allow wrapping on very small screens so box doesn't overflow viewport */
+@media (max-width: 420px) {
+    .box-1 {
+        white-space: normal;
+        max-width: calc(100% - 40px);
+        word-break: break-word;
+        padding: 10px 16px;
+        font-size: 1.25rem;
+        left: 50%; /* keep centered on very small screens */
+        transform: translateX(-50%);
+    }
+}
+
+/* overflow-box (left column) */
+.overflow-box {
+    position: static; /* in flow, inside grid */
+    width: 100%;
+    padding: 20px;
+    min-height: 250px;
+    max-height: 70vh; /* allow internal scrolling if content grows */
+    overflow: auto;
+    background-color: lightslategray;
+    border: 2px solid rgba(0,0,0,0.15);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    margin: 0;
+}
+
+/* photo table wrapper (right column) -- remove float and use grid placement) */
+.photo-table-wrapper {
+    width: 100%;
+    margin: 0;
+}
+
+.photo-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    border: 6px solid #333; /* thick outer border */
+}
+
+.photo-table td {
+    border: 6px solid #333; /* thick cell borders */
+    padding: 0;
+    width: 50%;
+    vertical-align: middle;
+}
+
+.photo-table img {
+    display: block;
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+/* responsive: stack columns on narrow screens */
+@media (max-width: 768px) {
+    .content-wrapper {
+        grid-template-columns: 1fr;
+        margin: 160px auto 40px; /* more top space for header on small */
+    }
+
+    .photo-table img {
+        height: auto; /* natural height on small screens */
+    }
+}
+
+/* ensure main content isn't overlapped by floated element if needed */
+.main-content-placeholder {
+    /* helper class you can add to main content if overlap occurs */
+    clear: both;
+}
